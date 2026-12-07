@@ -135,6 +135,17 @@
                 android:clipToPadding="false"
                 android:scrollbars="none"/>
 
+            <!-- TOMBOL QR CODE LAUNDRY -->
+            <Button
+                android:id="@+id/btnQrLaundry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#E91E63"
+                android:text="Buat QR Code Resi"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"/>
+
             <!-- BAGIAN CRUD FITUR 1: PAKET LAYANAN EXPRESS (SUPABASE) -->
             <LinearLayout
                 android:layout_width="match_parent"

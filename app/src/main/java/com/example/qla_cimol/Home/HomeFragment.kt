@@ -25,6 +25,7 @@ import com.example.qla_cimol.R
 import com.example.qla_cimol.RatingActivity
 import com.example.qla_cimol.data.api.SupabaseApiClient
 import com.example.qla_cimol.data.model.ServiceModel
+import com.example.qla_cimol.qrcode.QrGeneratorActivity
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
@@ -114,6 +115,17 @@ class HomeFragment : Fragment() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
+        }
+
+        // TOMBOL QR CODE LAUNDRY
+        val btnQrLaundry = view.findViewById<Button>(R.id.btnQrLaundry)
+        btnQrLaundry.setOnClickListener {
+            startActivity(
+                Intent(
+                    requireContext(),
+                    QrGeneratorActivity::class.java
+                )
+            )
         }
 
         // 2. CRUD FITUR 1: PAKET LAYANAN EXPRESS (SUPABASE)
