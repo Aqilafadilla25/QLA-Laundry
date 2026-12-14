@@ -22,6 +22,8 @@ import com.example.qla_cimol.LaundryService
 import com.example.qla_cimol.LaundryServiceAdapter
 import com.example.qla_cimol.Orders.OrdersFragment
 import com.example.qla_cimol.PickupActivity
+import com.example.qla_cimol.PriceListActivity
+import com.example.qla_cimol.PromoActivity
 import com.example.qla_cimol.R
 import com.example.qla_cimol.RatingActivity
 import com.example.qla_cimol.data.api.SupabaseApiClient
@@ -75,6 +77,14 @@ class HomeFragment : Fragment() {
             LaundryService(
                 "Pesanan",
                 android.R.drawable.ic_menu_agenda
+            ),
+            LaundryService(
+                "Daftar Harga",
+                android.R.drawable.ic_menu_sort_by_size
+            ),
+            LaundryService(
+                "Promo & Voucher",
+                android.R.drawable.ic_dialog_info
             )
         )
 
@@ -102,6 +112,18 @@ class HomeFragment : Fragment() {
                     )
                 )
                 5 -> bukaTabPesanan()
+                6 -> startActivity(
+                    Intent(
+                        requireContext(),
+                        PriceListActivity::class.java
+                    )
+                )
+                7 -> startActivity(
+                    Intent(
+                        requireContext(),
+                        PromoActivity::class.java
+                    )
+                )
             }
         }
 

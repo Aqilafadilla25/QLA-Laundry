@@ -1,5 +1,6 @@
 package com.example.qla_cimol.Notifications
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -14,6 +15,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.qla_cimol.R
+import com.example.qla_cimol.TrackingActivity
 import com.example.qla_cimol.data.api.SupabaseApiClient
 import com.example.qla_cimol.data.model.OrderModel
 import kotlinx.coroutines.launch
@@ -112,6 +114,14 @@ class NotificationsFragment : Fragment() {
             ).apply {
                 bottomMargin = dp(12)
             }
+            setOnClickListener {
+                val intent = Intent(requireContext(), TrackingActivity::class.java).apply {
+                    putExtra("KODE_PESANAN", idFormatted)
+                    putExtra("STATUS_PESANAN", order.status)
+                    putExtra("JENIS_LAYANAN", order.jenis_layanan)
+                }
+                startActivity(intent)
+            }
         }
 
         val ivIcon = ImageView(requireContext()).apply {
@@ -150,7 +160,7 @@ class NotificationsFragment : Fragment() {
         }
 
         val tvStatusBadge = TextView(requireContext()).apply {
-            text = "Status: ${order.status}"
+            text = "Status: ${order.status} • Ketuk untuk lacak"
             setTextColor(Color.parseColor("#E91E63"))
             textSize = 12f
             layoutParams = LinearLayout.LayoutParams(
