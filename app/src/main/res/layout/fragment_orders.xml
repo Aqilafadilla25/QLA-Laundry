@@ -164,61 +164,25 @@
 
         </LinearLayout>
 
-        <!-- BAGIAN CRUD FITUR 2: DAFTAR PESANAN (SUPABASE) -->
+        <!-- BAGIAN CRUD FITUR 2: DAFTAR PESANAN (DISEMBUNYIKAN AGAR TIDAK DOBEL DENGAN TAB RIWAYAT) -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
             android:text="Daftar Pesanan Masuk"
             android:textColor="#E91E63"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginBottom="10dp" />
+            android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvOrders"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
             android:nestedScrollingEnabled="false"
             android:overScrollMode="never"
-            android:layout_marginBottom="20dp" />
-
-        <!-- FITUR BARU RATING DAN ULASAN -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="#FFFFFF"
-            android:padding="18dp"
-            android:layout_marginBottom="20dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="⭐ Rating dan Ulasan"
-                android:textColor="#29212A"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Bagikan pengalamanmu menggunakan layanan Laundry Express. Penilaian kamu sangat berarti bagi kami!"
-                android:textColor="#6D5963"
-                android:textSize="14sp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="15dp"/>
-
-            <Button
-                android:id="@+id/btnBeriRating"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:backgroundTint="#E91E63"
-                android:text="Beri Rating Sekarang ★"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="14sp"/>
-
-        </LinearLayout>
+            android:visibility="gone" />
 
     </LinearLayout>
 

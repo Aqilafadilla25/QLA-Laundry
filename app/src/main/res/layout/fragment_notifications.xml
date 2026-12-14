@@ -34,23 +34,23 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:background="#F65DCF"
-            android:orientation="horizontal"
             android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:padding="18dp">
 
             <ImageView
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:src="@drawable/notifications"
+                android:contentDescription="Ikon notifikasi"
                 android:scaleType="fitCenter"
-                android:contentDescription="Ikon notifikasi" />
+                android:src="@drawable/notifications" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:orientation="vertical"
-                android:layout_marginStart="12dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -81,151 +81,12 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <!-- Notifikasi 1 -->
+        <!-- Wadah Dinamis Notifikasi dari Supabase -->
         <LinearLayout
+            android:id="@+id/containerNotifications"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="#FFFFFF"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@android:color/transparent"
-                android:gravity="center"
-                android:src="@drawable/ceklis"
-                android:scaleType="fitCenter"
-                android:contentDescription="Ikon pesanan selesai" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Laundry Selesai!"
-                    android:textColor="#29212A"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Pesanan #LE001 sudah selesai dicuci. Terima kasih sudah menggunakan Laundry Express!"
-                    android:textColor="#6D5963"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="09.30"
-                    android:textColor="#E91E63"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Notifikasi 2 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="#FFFFFF"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="#FFFFFF"
-                android:padding="8dp"
-                android:src="@drawable/proses"
-                android:scaleType="fitCenter"
-                android:contentDescription="Pesanan sedang diproses" />
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Pesanan Sedang Diproses"
-                    android:textColor="#29212A"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Pesanan #LE002 sedang dicuci dan disiapkan oleh tim kami."
-                    android:textColor="#6D5963"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="08.15"
-                    android:textColor="#E91E63"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Notifikasi 3 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="#FFFFFF"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:background="#FFFFFF"
-                android:padding="8dp"
-                android:src="@drawable/diterima"
-                android:scaleType="fitCenter"
-                android:contentDescription="Pesanan berhasil diterima" />
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Pesanan Berhasil Diterima"
-                    android:textColor="#29212A"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Kemarin"
-                    android:textColor="#E91E63"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
+            android:orientation="vertical" />
 
         <!-- Notifikasi promo -->
         <TextView
@@ -247,22 +108,20 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
-
             <ImageView
                 android:layout_width="64dp"
                 android:layout_height="64dp"
+                android:contentDescription="Ikon promo"
                 android:gravity="center"
-                android:src="@drawable/promo"
-                android:scaleType="fitCenter"
                 android:padding="4dp"
-                android:contentDescription="Ikon promo" />
-
+                android:scaleType="fitCenter"
+                android:src="@drawable/promo" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginStart="12dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
@@ -282,14 +141,6 @@
                     android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Pesanan #LE003 sudah masuk. Kami akan segera memprosesnya."
-            android:textColor="#6D5963"
-            android:textSize="13sp" />
 
     </LinearLayout>
 </ScrollView>

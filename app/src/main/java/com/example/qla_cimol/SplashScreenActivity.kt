@@ -9,6 +9,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
 class SplashScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,9 +34,9 @@ class SplashScreenActivity : AppCompatActivity() {
             insets
         }
 
-        // A: Menunggu 2 detik
+        // A: Menunggu 3 detik agar sempat di-capture
         lifecycleScope.launch {
-            delay(2000)
+            delay(3000)
 
             // B: Membaca status login
             val pref = getSharedPreferences(
@@ -49,8 +50,9 @@ class SplashScreenActivity : AppCompatActivity() {
             val tujuan = if (isLogin) {
                 MainActivity::class.java
             } else {
-                MainActivity::class.java
+                OnboardingActivity::class.java
             }
+
             // D: Berpindah halaman
             startActivity(
                 Intent(this@SplashScreenActivity, tujuan)

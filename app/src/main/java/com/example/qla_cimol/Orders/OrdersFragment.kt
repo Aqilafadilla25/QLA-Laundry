@@ -1,7 +1,6 @@
 package com.example.qla_cimol.Orders
 
 import android.app.AlertDialog
-import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
 import android.view.LayoutInflater
@@ -16,7 +15,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.qla_cimol.R
-import com.example.qla_cimol.RatingActivity
 import com.example.qla_cimol.data.api.SupabaseApiClient
 import com.example.qla_cimol.data.model.OrderModel
 import kotlinx.coroutines.launch
@@ -59,13 +57,6 @@ class OrdersFragment : Fragment() {
 
         // Memuat daftar pesanan dari Supabase (READ / GET)
         loadOrders()
-
-        // Tombol Rating
-        val btnRating = view.findViewById<Button>(R.id.btnBeriRating)
-        btnRating.setOnClickListener {
-            val intent = Intent(requireContext(), RatingActivity::class.java)
-            startActivity(intent)
-        }
     }
 
     // READ (GET)
@@ -164,7 +155,12 @@ class OrdersFragment : Fragment() {
                         ).show()
                         loadOrders()
                     } else {
-                        Toast.makeText(requireContext(), "Gagal: ${response.code()}", Toast.LENGTH_SHORT).show()
+                        val errorDetail = response.errorBody()?.string()
+                        AlertDialog.Builder(requireContext())
+                            .setTitle("Error ${response.code()}")
+                            .setMessage(errorDetail ?: "Unknown error")
+                            .setPositiveButton("OK", null)
+                            .show()
                     }
                 } catch (e: Exception) {
                     Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()

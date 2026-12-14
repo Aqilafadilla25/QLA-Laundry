@@ -20,12 +20,15 @@ import com.example.qla_cimol.LaundryInfo
 import com.example.qla_cimol.LaundryInfoAdapter
 import com.example.qla_cimol.LaundryService
 import com.example.qla_cimol.LaundryServiceAdapter
+import com.example.qla_cimol.Orders.OrdersFragment
 import com.example.qla_cimol.PickupActivity
 import com.example.qla_cimol.R
 import com.example.qla_cimol.RatingActivity
 import com.example.qla_cimol.data.api.SupabaseApiClient
+import com.example.qla_cimol.data.model.OrderModel
 import com.example.qla_cimol.data.model.ServiceModel
 import com.example.qla_cimol.qrcode.QrGeneratorActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
@@ -49,6 +52,12 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ) {
         super.onViewCreated(view, savedInstanceState)
+
+        // TOMBOL "PESAN LAUNDRY ->" DI BANNER ATAS
+        val btnPesanBanner = view.findViewById<Button>(R.id.btnBukaWeb)
+        btnPesanBanner.setOnClickListener {
+            bukaTabPesanan()
+        }
 
         // 1. DATA LAYANAN LAUNDRY (GRID)
         val dataLayanan = listOf(
@@ -77,43 +86,22 @@ class HomeFragment : Fragment() {
 
         gridFitur.setOnItemClickListener { _, _, position, _ ->
             when (position) {
-                0 -> Toast.makeText(
-                    requireContext(),
-                    "Layanan Cuci Kering dipilih",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                1 -> Toast.makeText(
-                    requireContext(),
-                    "Layanan Cuci Setrika dipilih",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                2 -> Toast.makeText(
-                    requireContext(),
-                    "Layanan Express dipilih",
-                    Toast.LENGTH_SHORT
-                ).show()
-
+                0 -> showQuickOrderDialog("Cuci Reguler")
+                1 -> showQuickOrderDialog("Cuci + Setrika")
+                2 -> showQuickOrderDialog("Laundry Express")
                 3 -> startActivity(
                     Intent(
                         requireContext(),
                         PickupActivity::class.java
                     )
                 )
-
                 4 -> startActivity(
                     Intent(
                         requireContext(),
                         RatingActivity::class.java
                     )
                 )
-
-                5 -> Toast.makeText(
-                    requireContext(),
-                    "Silakan buka tab Pesanan",
-                    Toast.LENGTH_SHORT
-                ).show()
+                5 -> bukaTabPesanan()
             }
         }
 
@@ -163,6 +151,91 @@ class HomeFragment : Fragment() {
         val rvLaundryInfo = view.findViewById<RecyclerView>(R.id.rvLaundryInfo)
         rvLaundryInfo.layoutManager = LinearLayoutManager(requireContext())
         rvLaundryInfo.adapter = LaundryInfoAdapter(informasiLaundry)
+    }
+
+    // PINDAH KE TAB PESANAN
+    private fun bukaTabPesanan() {
+        val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.bottomNavigation)
+        if (bottomNav != null && bottomNav.menu.size() > 1) {
+            bottomNav.selectedItemId = bottomNav.menu.getItem(1).itemId
+        } else {
+            parentFragmentManager.beginTransaction()
+                .replace(id, OrdersFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+    }
+
+    // DIALOG PESAN CEPAT DARI BERANDA -> LANGSUNG SIMPAN KE SUPABASE
+    private fun showQuickOrderDialog(jenisLayanan: String) {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setTitle("Pesan $jenisLayanan")
+
+        val layout = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(50, 30, 50, 10)
+        }
+
+        val etNama = EditText(requireContext()).apply {
+            hint = "Nama Pelanggan"
+        }
+
+        val etBerat = EditText(requireContext()).apply {
+            hint = "Berat Cucian (kg), misal: 3.5"
+            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+        }
+
+        layout.addView(etNama)
+        layout.addView(etBerat)
+        builder.setView(layout)
+
+        builder.setPositiveButton("Pesan Sekarang") { _, _ ->
+            val nama = etNama.text.toString().trim()
+            val berat = etBerat.text.toString().toDoubleOrNull()
+
+            if (nama.isEmpty() || berat == null || berat <= 0) {
+                Toast.makeText(
+                    requireContext(),
+                    "Nama pelanggan dan berat (kg) wajib diisi!",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@setPositiveButton
+            }
+
+            lifecycleScope.launch {
+                try {
+                    val dataOrder = OrderModel(
+                        nama_pelanggan = nama,
+                        jenis_layanan = jenisLayanan,
+                        berat_kg = berat,
+                        status = "Diproses"
+                    )
+                    val response = SupabaseApiClient.apiService.createOrder(dataOrder)
+                    if (response.isSuccessful) {
+                        Toast.makeText(
+                            requireContext(),
+                            "Pesanan berhasil dibuat! Cek di tab Riwayat",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    } else {
+                        Toast.makeText(
+                            requireContext(),
+                            "Gagal memesan: ${response.code()}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Error: ${e.message}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+
+        builder.setNegativeButton("Batal", null)
+        builder.show()
     }
 
     // READ (GET)
